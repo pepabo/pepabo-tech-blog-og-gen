@@ -1,8 +1,7 @@
 name: Dependabot auto-merge
 
-# pull_request だと Dependabot PR は fork 扱いになり GITHUB_TOKEN が read-only になる
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   contents: write
@@ -10,7 +9,7 @@ permissions:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - run: gh pr merge "$PR_URL" --auto --squash
